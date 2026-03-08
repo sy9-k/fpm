@@ -188,7 +188,7 @@ body[lang="zh"], html[lang="zh"] .map-fullscreen {
 
     </div>
     <div class="map-image-panel">
-      <iframe src="/flight-maps/widget.html" style="width:92%;max-width:900px;aspect-ratio:16/9;position:relative;border-radius:12px;box-shadow:0 8px 32px #0008;border:2px solid #333;overflow:hidden;" frameborder="0" allowfullscreen></iframe>
+      <iframe src="flight-maps/widget.html" style="width:92%;max-width:900px;aspect-ratio:16/9;position:relative;border-radius:12px;box-shadow:0 8px 32px #0008;border:2px solid #333;overflow:hidden;" frameborder="0" allowfullscreen></iframe>
       <button class="map-button" id="map-display-btn" data-i18n="map_btn">マップを表示する</button>
     </div>
   </div>
@@ -471,7 +471,7 @@ body[lang="zh"], html[lang="zh"] .map-fullscreen {
           // 2秒間ブラックアウト状態を維持
           setTimeout(() => {
             // 黒い画面から直接新しいページにカット遷移
-            window.location.href = '/flight-maps/index.html';
+            window.location.href = 'flight-maps/index.html';
           }, 2000); // 2秒間表示
         };
       }
@@ -629,7 +629,7 @@ body[lang="zh"], html[lang="zh"] .map-fullscreen {
 
       // コントローラーを開く
       function openController() {
-        const controllerWindow = window.open('/remote-control/index.html', 'controller', 
+        const controllerWindow = window.open('remote-control/index.html', 'controller', 
           'width=800,height=600,resizable=yes,scrollbars=yes,status=yes');
         
         if (controllerWindow) {
@@ -838,7 +838,7 @@ body[lang="zh"], html[lang="zh"] .map-fullscreen {
       }
     });
   </script>
-<script type="module">import { setupSync } from '/js/sync-client.js';setupSync();</script>
+<script type="module">import { setupSync } from './js/sync-client.js';setupSync();</script>
 <script type="module">
   import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
   import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
