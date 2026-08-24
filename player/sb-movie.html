@@ -235,6 +235,7 @@ body[lang="zh"], html[lang="zh"] .home-modern {
     // --- YouTube Player Logic ---
     var player;
     let hasVideoStarted = false; // 再生が開始したかを追跡するフラグ
+    const scheduledStartAt = Number(new URLSearchParams(window.location.search).get('startAt')) || 0;
 
     function onYouTubeIframeAPIReady() {
       // このIDを差し替えることで、再生する動画を変更できます
@@ -243,7 +244,7 @@ body[lang="zh"], html[lang="zh"] .home-modern {
       player = new YT.Player('player', {
         videoId: videoId,
         playerVars: {
-          autoplay: 1,        // 自動再生
+          autoplay: 0,        // 同期開始時刻までは再生しない
           controls: 0,        // コントロールを非表示
           disablekb: 1,       // キーボード操作を無効
           fs: 0,              // フルスクリーンボタン非表示
@@ -260,8 +261,11 @@ body[lang="zh"], html[lang="zh"] .home-modern {
     }
 
     function onPlayerReady(event) {
-      // event.target.mute(); // ミュートを解除しました。
-      event.target.playVideo();
+      const delay = Math.max(0, scheduledStartAt - Date.now());
+      setTimeout(() => {
+        event.target.seekTo(0, true);
+        event.target.playVideo();
+      }, delay);
 
       // 2秒後に再生が開始されていない場合、再生ボタンを表示
       setTimeout(() => {

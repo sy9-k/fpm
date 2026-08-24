@@ -59,7 +59,9 @@ export async function setupSync() {
 
       if (data.safetyVideoSignal && data.safetyVideoSignal > fpms_prevDataCache.safetyVideoSignal) {
         localStorage.setItem('fpms_last_safety_video_sig', data.safetyVideoSignal);
-        window.location.href = new URL('../player/sb-movie.html', import.meta.url).href;
+        const target = new URL('../player/sb-movie.html', import.meta.url);
+        target.searchParams.set('startAt', String(data.safetyVideoStartAt || Date.now()));
+        window.location.href = target.href;
         return;
       }
 

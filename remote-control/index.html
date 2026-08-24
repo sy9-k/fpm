@@ -131,14 +131,18 @@ window.send = (data) => update(dbRef, {
     ...data,
     lastUpdate: Date.now()
 });
-window.playSafetyVideo = () => update(dbRef, {
-    safetyVideoSignal: Date.now(),
-    lastUpdate: Date.now()
-}).then(() => showDone("Safetyビデオの再生を指示しました"))
-  .catch((error) => {
-    console.error('Safety video command failed:', error);
-    showDone('Safetyビデオの送信に失敗しました');
-  });
+window.playSafetyVideo = () => {
+    const safetyVideoStartAt = Date.now() + 7000;
+    return update(dbRef, {
+      safetyVideoSignal: Date.now(),
+      safetyVideoStartAt,
+      lastUpdate: Date.now()
+    }).then(() => showDone("Safetyビデオを7秒後に再生します"))
+      .catch((error) => {
+        console.error('Safety video command failed:', error);
+        showDone('Safetyビデオの送信に失敗しました');
+      });
+};
 window.applySettings = () => {
     const br = document.getElementById('br-slider').value;
     const seat = document.getElementById('seat-input').value;
