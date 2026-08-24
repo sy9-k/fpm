@@ -111,6 +111,7 @@ window.i18n = {
     close: "閉じる",
     // ライブ配信関連
     ent_live_streams: "ライブ配信",
+    ent_netflix_title: "Netflix 作品",
     error_no_live_id: "ライブ配信IDが指定されていません。",
     error_live_not_found: "指定されたライブ配信が見つかりません。",
     error_no_stream_url: "このライブ配信のストリームURLが設定されていません。",
@@ -237,6 +238,7 @@ window.i18n = {
     close: "Close",
     // ライブ配信関連
     ent_live_streams: "Live Streams",
+    ent_netflix_title: "Netflix Titles",
     error_no_live_id: "No live stream ID specified.",
     error_live_not_found: "The specified live stream was not found.",
     error_no_stream_url: "Stream URL is not set for this live stream.",
@@ -363,6 +365,7 @@ window.i18n = {
     close: "닫기",
     // ライブ配信関連
     ent_live_streams: "라이브 스트림",
+    ent_netflix_title: "Netflix 작품",
     error_no_live_id: "라이브 스트림 ID가 지정되지 않았습니다.",
     error_live_not_found: "지정된 라이브 스트림을 찾을 수 없습니다.",
     error_no_stream_url: "이 라이브 스트림의 스트림 URL이 설정되지 않았습니다.",
@@ -489,6 +492,7 @@ window.i18n = {
     close: "关闭",
     // ライブ配信関連
     ent_live_streams: "直播",
+    ent_netflix_title: "Netflix 作品",
     error_no_live_id: "未指定直播ID。",
     error_live_not_found: "未找到指定的直播。",
     error_no_stream_url: "此直播的流媒体URL未设置。",
