@@ -511,7 +511,7 @@
 
     // コントローラーを開く
     function openController() {
-      const controllerWindow = window.open('/remote-control/index.html', 'controller', 
+      const controllerWindow = window.open('./remote-control/index.html', 'controller',
         'width=800,height=600,resizable=yes,scrollbars=yes,status=yes');
       
       if (controllerWindow) {
@@ -823,7 +823,7 @@
 
     // リモートコントロールを開く
     function openRemoteControl() {
-      const controllerWindow = window.open('/remote-control/index.html', 'controller', 
+      const controllerWindow = window.open('./remote-control/index.html', 'controller',
         'width=800,height=600,resizable=yes,scrollbars=yes,status=yes');
       
       if (controllerWindow) {
@@ -840,6 +840,6 @@
   </script>
 
 
-<script type="module">import { setupSync } from '/js/sync-client.js';setupSync();</script>
+<script type="module">import { setupSync } from './js/sync-client.js';setupSync();</script>
 </body>
 </html>

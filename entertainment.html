@@ -2335,7 +2335,7 @@ body[lang="zh"], html[lang="zh"] .home-modern {
 
     // コントローラーを開く
     function openController() {
-      const controllerWindow = window.open('/remote-control/index.html', 'controller', 
+      const controllerWindow = window.open('./remote-control/index.html', 'controller',
         'width=800,height=600,resizable=yes,scrollbars=yes,status=yes');
       
       if (controllerWindow) {
@@ -2734,6 +2734,6 @@ body[lang="zh"], html[lang="zh"] .home-modern {
       overlay.classList.add('show');
     }
   </script>
-<script type="module">import { setupSync } from '/js/sync-client.js';setupSync();</script>
+<script type="module">import { setupSync } from './js/sync-client.js';setupSync();</script>
 </body>
 </html>
