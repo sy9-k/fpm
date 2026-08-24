@@ -16,7 +16,8 @@ const fpms_dbRef = ref(fpms_db, 'system_control');
 // 前回の「Firebaseのデータ」をメモリに保持（変更検知用）
 let fpms_prevDataCache = {
   currentPage: localStorage.getItem('fpms_remote_page_val') || "",
-  reloadSignal: parseInt(localStorage.getItem('fpms_last_reload_sig') || "0")
+  reloadSignal: parseInt(localStorage.getItem('fpms_last_reload_sig') || "0"),
+  safetyVideoSignal: parseInt(localStorage.getItem('fpms_last_safety_video_sig') || "0")
 };
 
 function fpms_restoreState() {
@@ -56,9 +57,23 @@ export async function setupSync() {
         return;
       }
 
+      if (data.safetyVideoSignal && data.safetyVideoSignal > fpms_prevDataCache.safetyVideoSignal) {
+        localStorage.setItem('fpms_last_safety_video_sig', data.safetyVideoSignal);
+        window.location.href = new URL('../player/sb-movie.html', import.meta.url).href;
+        return;
+      }
+
       // --- 2. ページ移動判定 (Firebase上の currentPage 文字列が変わった瞬間) ---
       if (data.currentPage && data.currentPage !== fpms_prevDataCache.currentPage) {
-        const pages = { home:'home.html', entertainment:'entertainment.html', meal:'meal.html', map:'map.html', wifi:'wifi.html', game:'game.html' };
+        const pages = {
+          home: new URL('../home.html', import.meta.url).href,
+          entertainment: new URL('../entertainment.html', import.meta.url).href,
+          meal: new URL('../meal.html', import.meta.url).href,
+          map: new URL('../map.html', import.meta.url).href,
+          wifi: new URL('../wifi.html', import.meta.url).href,
+          game: new URL('../game.html', import.meta.url).href,
+          safety: new URL('../player/sb-movie.html', import.meta.url).href
+        };
         const target = pages[data.currentPage];
         if (target) {
           localStorage.setItem('fpms_remote_page_val', data.currentPage);
@@ -110,6 +125,7 @@ export async function setupSync() {
       // 判定用のキャッシュを更新
       fpms_prevDataCache.currentPage = data.currentPage || "";
       fpms_prevDataCache.reloadSignal = data.reloadSignal || 0;
+      fpms_prevDataCache.safetyVideoSignal = data.safetyVideoSignal || 0;
 
     } catch (err) {
       console.error("[FPMS] Sync Error:", err);
