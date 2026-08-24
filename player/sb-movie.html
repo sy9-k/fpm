@@ -235,6 +235,8 @@ body[lang="zh"], html[lang="zh"] .home-modern {
     // --- YouTube Player Logic ---
     var player;
     let hasVideoStarted = false; // 再生が開始したかを追跡するフラグ
+    // リモコンがボタンを押した時点で決めた共通の開始時刻。
+    // 受信後はYouTubeを読み込み、この時刻まで再生せず待機する。
     const scheduledStartAt = Number(new URLSearchParams(window.location.search).get('startAt')) || 0;
 
     function onYouTubeIframeAPIReady() {

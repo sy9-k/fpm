@@ -132,12 +132,13 @@ window.send = (data) => update(dbRef, {
     lastUpdate: Date.now()
 });
 window.playSafetyVideo = () => {
-    const safetyVideoStartAt = Date.now() + 7000;
+    // 受信時刻ではなく、このボタンを押した時刻から30秒後に全端末で再生する。
+    const safetyVideoStartAt = Date.now() + 30000;
     return update(dbRef, {
       safetyVideoSignal: Date.now(),
       safetyVideoStartAt,
       lastUpdate: Date.now()
-    }).then(() => showDone("Safetyビデオを7秒後に再生します"))
+    }).then(() => showDone("Safetyビデオを30秒後に再生します"))
       .catch((error) => {
         console.error('Safety video command failed:', error);
         showDone('Safetyビデオの送信に失敗しました');
